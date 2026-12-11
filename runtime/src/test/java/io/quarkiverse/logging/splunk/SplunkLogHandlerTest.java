@@ -67,7 +67,7 @@ class SplunkLogHandlerTest {
                 eq(record.getLevel().toString()),
                 eq("Hello world"),
                 eq(record.getLoggerName()),
-                eq("1"),
+                eq(record.getThreadName()),
                 anyMap(),
                 isNull(),
                 isNull());
@@ -80,6 +80,7 @@ class SplunkLogHandlerTest {
         ExtLogRecord record = new ExtLogRecord(Level.ALL, "Log Message", SplunkLogHandlerTest.class.getName());
         record.setLoggerName("Logger");
         record.setThreadID(1);
+        record.setThreadName("worker-1");
         record.setThrown(new RuntimeException("Exception occurred"));
 
         handler.publish(record);
@@ -88,7 +89,7 @@ class SplunkLogHandlerTest {
                 eq(record.getLevel().toString()),
                 eq(record.getMessage()),
                 eq(record.getLoggerName()),
-                eq("1"),
+                eq("worker-1"),
                 anyMap(),
                 eq("Exception occurred"),
                 isNull());
@@ -101,6 +102,7 @@ class SplunkLogHandlerTest {
         ExtLogRecord record = new ExtLogRecord(Level.ALL, "Log Message", SplunkLogHandlerTest.class.getName());
         record.setLoggerName("Logger");
         record.setThreadID(1);
+        record.setThreadName("worker-1");
         record.setThrown(new RuntimeException("Exception occurred"));
 
         handler.publish(record);
@@ -109,7 +111,7 @@ class SplunkLogHandlerTest {
                 eq(record.getLevel().toString()),
                 eq(record.getMessage()),
                 eq(record.getLoggerName()),
-                eq("1"),
+                eq("worker-1"),
                 anyMap(),
                 argThat(new ExceptionJsonMatcher(record.getThrown())),
                 isNull());

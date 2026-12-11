@@ -117,7 +117,8 @@ class LoggingSplunkNestedSerializationTest extends AbstractMockServerTest {
         httpServer.verify(requestToJsonEndpoint().withBody(json(
                 "{ event: { logger:'io.quarkiverse.logging.splunk.LoggingSplunkNestedSerializationTest', " +
                         "exception: 'test exception' }}")));
-        httpServer.verify(requestToJsonEndpoint().withBody(regex(".*thread.*")));
+        httpServer.verify(requestToJsonEndpoint()
+                .withBody(json("{ event: { thread: '" + Thread.currentThread().getName() + "' }}")));
     }
 
     @Test

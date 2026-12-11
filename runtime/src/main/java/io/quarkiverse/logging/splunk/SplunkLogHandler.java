@@ -6,7 +6,6 @@ package io.quarkiverse.logging.splunk;
 
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.logging.ErrorManager;
 import java.util.logging.Filter;
@@ -63,7 +62,7 @@ public class SplunkLogHandler extends ExtHandler {
                 record.getLevel().toString(),
                 formatted,
                 includeLoggerName ? record.getLoggerName() : null,
-                includeThreadName ? String.format(Locale.US, "%d", record.getThreadID()) : null,
+                includeThreadName ? record.getThreadName() : null,
                 record.getMdcCopy(),
                 (!includeException || record.getThrown() == null) ? null : encodeException(record.getThrown()),
                 null);
